@@ -1,0 +1,2095 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام محاسبي متكامل - مؤسسة الحلول الذكية</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        * {
+            font-family: 'Cairo', sans-serif;
+        }
+
+        :root {
+            --primary-blue: #1A2B4C;
+            --emerald-green: #0D9488;
+            --crimson-red: #E11D48;
+            --neutral-canvas: #F8FAFC;
+            --dark-text: #1F2937;
+        }
+
+        body {
+            background-color: var(--neutral-canvas);
+            color: var(--dark-text);
+            overflow-x: hidden;
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, #243858 100%);
+            box-shadow: 0 2px 10px rgba(26, 43, 76, 0.1);
+            padding: 1rem 2rem;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: white !important;
+        }
+
+        .nav-link {
+            color: rgba(255, 255, 255, 0.8) !important;
+            margin: 0 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--emerald-green) !important;
+        }
+
+        .nav-link.active {
+            color: var(--emerald-green) !important;
+            border-bottom: 2px solid var(--emerald-green);
+        }
+
+        .sidebar {
+            background: white;
+            border-right: 1px solid #E5E7EB;
+            min-height: 100vh;
+            padding: 2rem 0;
+            position: sticky;
+            top: 0;
+        }
+
+        .sidebar-item {
+            padding: 1rem 1.5rem;
+            cursor: pointer;
+            border-right: 3px solid transparent;
+            transition: all 0.3s ease;
+            color: var(--dark-text);
+        }
+
+        .sidebar-item:hover {
+            background-color: var(--neutral-canvas);
+            border-right-color: var(--emerald-green);
+        }
+
+        .sidebar-item.active {
+            background-color: rgba(13, 148, 136, 0.1);
+            border-right-color: var(--emerald-green);
+            color: var(--emerald-green);
+            font-weight: 600;
+        }
+
+        .main-content {
+            padding: 2rem;
+        }
+
+        .card {
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            margin-bottom: 1.5rem;
+        }
+
+        .card:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, #243858 100%);
+            color: white;
+            border-radius: 10px 10px 0 0 !important;
+            padding: 1.5rem;
+            font-weight: 600;
+        }
+
+        .metric-card {
+            border: none;
+            border-radius: 10px;
+            padding: 1.5rem;
+            text-align: center;
+            background: white;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            margin-bottom: 1rem;
+        }
+
+        .metric-value {
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 0.5rem 0;
+        }
+
+        .metric-label {
+            color: #6B7280;
+            font-size: 0.9rem;
+        }
+
+        .metric-card.profit {
+            border-top: 4px solid var(--emerald-green);
+        }
+
+        .metric-card.revenue {
+            border-top: 4px solid var(--primary-blue);
+        }
+
+        .metric-card.expenses {
+            border-top: 4px solid var(--crimson-red);
+        }
+
+        .metric-card.stock {
+            border-top: 4px solid #F59E0B;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-blue);
+            border-color: var(--primary-blue);
+        }
+
+        .btn-primary:hover {
+            background-color: #152042;
+            border-color: #152042;
+        }
+
+        .btn-success {
+            background-color: var(--emerald-green);
+            border-color: var(--emerald-green);
+        }
+
+        .btn-success:hover {
+            background-color: #0B7970;
+            border-color: #0B7970;
+        }
+
+        .btn-danger {
+            background-color: var(--crimson-red);
+            border-color: var(--crimson-red);
+        }
+
+        .form-control, .form-select {
+            border-color: #E5E7EB;
+            border-radius: 8px;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--emerald-green);
+            box-shadow: 0 0 0 0.2rem rgba(13, 148, 136, 0.25);
+        }
+
+        table {
+            direction: rtl;
+            text-align: right;
+        }
+
+        table thead {
+            background-color: var(--neutral-canvas);
+        }
+
+        table th {
+            color: var(--dark-text);
+            font-weight: 600;
+            border-bottom: 2px solid #E5E7EB;
+        }
+
+        .table-hover tbody tr:hover {
+            background-color: var(--neutral-canvas);
+        }
+
+        .badge-success {
+            background-color: var(--emerald-green);
+        }
+
+        .badge-danger {
+            background-color: var(--crimson-red);
+        }
+
+        .badge-warning {
+            background-color: #F59E0B;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .page-title {
+            color: var(--primary-blue);
+            font-weight: 700;
+            margin-bottom: 2rem;
+            font-size: 2rem;
+        }
+
+        .input-group-text {
+            background-color: var(--neutral-canvas);
+            border-color: #E5E7EB;
+        }
+
+        .alert {
+            border-radius: 8px;
+            border: none;
+        }
+
+        .alert-success {
+            background-color: rgba(13, 148, 136, 0.1);
+            color: #0B7970;
+        }
+
+        .alert-danger {
+            background-color: rgba(225, 29, 72, 0.1);
+            color: #BE123C;
+        }
+
+        .modal-content {
+            border-radius: 10px;
+            border: none;
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, #243858 100%);
+            color: white;
+            border-radius: 10px 10px 0 0;
+        }
+
+        .invoice-preview {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .invoice-header {
+            text-align: center;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid var(--primary-blue);
+            padding-bottom: 1rem;
+        }
+
+        .invoice-header h2 {
+            color: var(--primary-blue);
+            font-weight: 700;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .status-draft {
+            background-color: #D1D5DB;
+            color: #374151;
+        }
+
+        .status-posted {
+            background-color: rgba(13, 148, 136, 0.2);
+            color: var(--emerald-green);
+        }
+
+        .status-unpaid {
+            background-color: rgba(225, 29, 72, 0.2);
+            color: var(--crimson-red);
+        }
+
+        .status-paid {
+            background-color: rgba(34, 197, 94, 0.2);
+            color: #16A34A;
+        }
+
+        .pos-terminal {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+        }
+
+        .pos-products {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 1rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 10px;
+            padding: 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-card:hover {
+            border-color: var(--emerald-green);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-name {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--dark-text);
+        }
+
+        .product-price {
+            color: var(--emerald-green);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .cart-item {
+            background: white;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .cart-item-name {
+            font-weight: 600;
+        }
+
+        .cart-item-qty {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .qty-btn {
+            width: 30px;
+            height: 30px;
+            padding: 0;
+            border-radius: 4px;
+        }
+
+        .cart-summary {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #E5E7EB;
+        }
+
+        .summary-row.total {
+            border: none;
+            padding-bottom: 0;
+        }
+
+        .summary-row.total {
+            margin-top: 1rem;
+            font-weight: 700;
+            font-size: 1.3rem;
+            color: var(--primary-blue);
+        }
+
+        .chart-container {
+            position: relative;
+            height: 400px;
+            margin-bottom: 2rem;
+        }
+
+        .text-success {
+            color: var(--emerald-green) !important;
+        }
+
+        .text-danger {
+            color: var(--crimson-red) !important;
+        }
+
+        .text-primary {
+            color: var(--primary-blue) !important;
+        }
+
+        .floating-action {
+            position: fixed;
+            bottom: 2rem;
+            left: 2rem;
+            width: 60px;
+            height: 60px;
+            background: var(--emerald-green);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(13, 148, 136, 0.4);
+            transition: all 0.3s ease;
+            color: white;
+            font-size: 1.5rem;
+            z-index: 1000;
+        }
+
+        .floating-action:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 16px rgba(13, 148, 136, 0.6);
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                display: none;
+            }
+
+            .pos-terminal {
+                grid-template-columns: 1fr;
+            }
+
+            .main-content {
+                padding: 1rem;
+            }
+
+            .page-title {
+                font-size: 1.5rem;
+            }
+        }
+
+        .loading {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .loading.show {
+            display: flex;
+        }
+
+        .spinner {
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid">
+            <span class="navbar-brand">
+                <i class="fas fa-calculator"></i> نظام محاسبي متكامل
+            </span>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <div class="ms-auto">
+                    <span id="userInfo" class="text-white me-3"></span>
+                    <button class="btn btn-outline-light btn-sm" onclick="logout()">تسجيل خروج</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-md-2 sidebar d-none d-md-block">
+                <div class="sidebar-item active" onclick="showSection('dashboard')">
+                    <i class="fas fa-chart-pie"></i> لوحة التحكم
+                </div>
+                <div class="sidebar-item" onclick="showSection('pos')">
+                    <i class="fas fa-cash-register"></i> محطة البيع
+                </div>
+                <div class="sidebar-item" onclick="showSection('invoices')">
+                    <i class="fas fa-file-invoice-dollar"></i> الفواتير
+                </div>
+                <div class="sidebar-item" onclick="showSection('contacts')">
+                    <i class="fas fa-address-book"></i> العملاء والموردين
+                </div>
+                <div class="sidebar-item" onclick="showSection('products')">
+                    <i class="fas fa-box"></i> المنتجات والمخزون
+                </div>
+                <div class="sidebar-item" onclick="showSection('accounts')">
+                    <i class="fas fa-book"></i> دليل الحسابات
+                </div>
+                <div class="sidebar-item" onclick="showSection('journal')">
+                    <i class="fas fa-scroll"></i> القيود اليومية
+                </div>
+                <div class="sidebar-item" onclick="showSection('reports')">
+                    <i class="fas fa-chart-line"></i> التقارير المالية
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="col-md-10 col-12 main-content">
+                <!-- Login Section -->
+                <div id="loginSection" class="section active">
+                    <div class="row justify-content-center">
+                        <div class="col-md-6">
+                            <div class="card">
+                                <div class="card-header">
+                                    <i class="fas fa-sign-in-alt"></i> تسجيل الدخول
+                                </div>
+                                <div class="card-body">
+                                    <div class="mb-3">
+                                        <label class="form-label">البريد الإلكتروني أو رقم الجوال</label>
+                                        <input type="text" class="form-control" id="loginEmail" placeholder="أدخل بريدك الإلكتروني">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">كلمة المرور</label>
+                                        <input type="password" class="form-control" id="loginPassword" placeholder="أدخل كلمة المرور">
+                                    </div>
+                                    <button class="btn btn-primary w-100" onclick="login()">
+                                        <i class="fas fa-sign-in-alt"></i> دخول
+                                    </button>
+                                    <div class="alert alert-info mt-3">
+                                        <strong>بيانات تجريبية:</strong><br>
+                                        البريد: admin@example.com<br>
+                                        كلمة المرور: 123456
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dashboard Section -->
+                <div id="dashboard" class="section">
+                    <h1 class="page-title">لوحة التحكم الرئيسية</h1>
+                    
+                    <div class="row">
+                        <div class="col-md-6 col-lg-3">
+                            <div class="metric-card profit">
+                                <div class="metric-label">صافي الأرباح</div>
+                                <div class="metric-value text-success" id="profitValue">0.00 ريال</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-3">
+                            <div class="metric-card revenue">
+                                <div class="metric-label">إجمالي الإيرادات</div>
+                                <div class="metric-value text-primary" id="revenueValue">0.00 ريال</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-3">
+                            <div class="metric-card expenses">
+                                <div class="metric-label">إجمالي المصروفات</div>
+                                <div class="metric-value text-danger" id="expensesValue">0.00 ريال</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-3">
+                            <div class="metric-card stock">
+                                <div class="metric-label">قيمة المخزون</div>
+                                <div class="metric-value" id="stockValue" style="color: #F59E0B;">0.00 ريال</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row mt-4">
+                        <div class="col-md-6">
+                            <div class="card">
+                                <div class="card-header">مبيعات آخر 30 يوم</div>
+                                <div class="card-body">
+                                    <div class="chart-container">
+                                        <canvas id="salesChart"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card">
+                                <div class="card-header">توزيع الحسابات</div>
+                                <div class="card-body">
+                                    <div class="chart-container">
+                                        <canvas id="accountsChart"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row mt-4">
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-header">آخر الفواتير</div>
+                                <div class="card-body">
+                                    <div style="overflow-x: auto;">
+                                        <table class="table table-hover">
+                                            <thead>
+                                                <tr>
+                                                    <th>رقم الفاتورة</th>
+                                                    <th>التاريخ</th>
+                                                    <th>العميل</th>
+                                                    <th>النوع</th>
+                                                    <th>المبلغ</th>
+                                                    <th>الحالة</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="recentInvoicesBody">
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- POS Section -->
+                <div id="pos" class="section">
+                    <h1 class="page-title">محطة البيع السريع</h1>
+                    <div class="pos-terminal">
+                        <div>
+                            <div class="card">
+                                <div class="card-header">
+                                    <input type="text" class="form-control form-control-sm" id="searchProduct" placeholder="ابحث عن منتج...">
+                                </div>
+                                <div class="card-body">
+                                    <div class="pos-products" id="productsGrid">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="cart-summary">
+                                <h4 class="mb-3">السلة</h4>
+                                <div id="cartItems"></div>
+                                <div class="summary-row">
+                                    <span>المجموع قبل الضريبة:</span>
+                                    <span id="subtotal">0.00</span>
+                                </div>
+                                <div class="summary-row">
+                                    <span>الضريبة (15%):</span>
+                                    <span id="vatAmount">0.00</span>
+                                </div>
+                                <div class="summary-row">
+                                    <span>الخصم:</span>
+                                    <input type="number" class="form-control form-control-sm w-50" id="discountAmount" value="0" onchange="updateCart()">
+                                </div>
+                                <div class="summary-row total">
+                                    <span>الإجمالي:</span>
+                                    <span id="totalAmount">0.00</span>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">طريقة الدفع</label>
+                                    <select class="form-select" id="paymentMethod">
+                                        <option value="cash">نقدي</option>
+                                        <option value="credit">آجل</option>
+                                        <option value="card">بطاقة</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">العميل</label>
+                                    <select class="form-select" id="customerSelect">
+                                        <option value="">-- اختر عميل --</option>
+                                    </select>
+                                </div>
+                                <button class="btn btn-success w-100 mb-2" onclick="saveInvoice()">
+                                    <i class="fas fa-save"></i> حفظ وترحيل الفاتورة
+                                </button>
+                                <button class="btn btn-danger w-100" onclick="clearCart()">
+                                    <i class="fas fa-trash"></i> إلغاء
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Invoices Section -->
+                <div id="invoices" class="section">
+                    <h1 class="page-title">إدارة الفواتير</h1>
+                    <div class="card">
+                        <div class="card-header">
+                            <button class="btn btn-success btn-sm" onclick="showModal('invoiceModal')">
+                                <i class="fas fa-plus"></i> فاتورة جديدة
+                            </button>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <input type="text" class="form-control" id="invoiceSearch" placeholder="ابحث عن فاتورة..." onkeyup="searchInvoices()">
+                            </div>
+                            <div style="overflow-x: auto;">
+                                <table class="table table-hover">
+                                    <thead>
+                                        <tr>
+                                            <th>رقم الفاتورة</th>
+                                            <th>التاريخ</th>
+                                            <th>العميل</th>
+                                            <th>النوع</th>
+                                            <th>المبلغ</th>
+                                            <th>الضريبة</th>
+                                            <th>الإجمالي</th>
+                                            <th>الحالة</th>
+                                            <th>الإجراءات</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="invoicesTableBody">
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contacts Section -->
+                <div id="contacts" class="section">
+                    <h1 class="page-title">العملاء والموردين</h1>
+                    <div class="card">
+                        <div class="card-header">
+                            <button class="btn btn-success btn-sm" onclick="showModal('contactModal')">
+                                <i class="fas fa-plus"></i> جهة اتصال جديدة
+                            </button>
+                        </div>
+                        <div class="card-body">
+                            <div style="overflow-x: auto;">
+                                <table class="table table-hover">
+                                    <thead>
+                                        <tr>
+                                            <th>الاسم</th>
+                                            <th>النوع</th>
+                                            <th>الرقم الضريبي</th>
+                                            <th>الرصيد الحالي</th>
+                                            <th>الحد الائتماني</th>
+                                            <th>الإجراءات</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="contactsTableBody">
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Products Section -->
+                <div id="products" class="section">
+                    <h1 class="page-title">المنتجات والمخزون</h1>
+                    <div class="card">
+                        <div class="card-header">
+                            <button class="btn btn-success btn-sm" onclick="showModal('productModal')">
+                                <i class="fas fa-plus"></i> منتج جديد
+                            </button>
+                        </div>
+                        <div class="card-body">
+                            <div style="overflow-x: auto;">
+                                <table class="table table-hover">
+                                    <thead>
+                                        <tr>
+                                            <th>الباركود</th>
+                                            <th>اسم المنتج</th>
+                                            <th>سعر التكلفة</th>
+                                            <th>سعر البيع</th>
+                                            <th>المخزون</th>
+                                            <th>المستودع</th>
+                                            <th>الحالة</th>
+                                            <th>الإجراءات</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="productsTableBody">
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chart of Accounts Section -->
+                <div id="accounts" class="section">
+                    <h1 class="page-title">دليل الحسابات</h1>
+                    <div class="card">
+                        <div class="card-header">
+                            <button class="btn btn-success btn-sm" onclick="showModal('accountModal')">
+                                <i class="fas fa-plus"></i> حساب جديد
+                            </button>
+                        </div>
+                        <div class="card-body">
+                            <div style="overflow-x: auto;">
+                                <table class="table table-hover">
+                                    <thead>
+                                        <tr>
+                                            <th>رمز الحساب</th>
+                                            <th>اسم الحساب</th>
+                                            <th>نوع الحساب</th>
+                                            <th>الرصيد الحالي</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="accountsTableBody">
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Journal Entries Section -->
+                <div id="journal" class="section">
+                    <h1 class="page-title">القيود اليومية</h1>
+                    <div class="card">
+                        <div class="card-body">
+                            <div style="overflow-x: auto;">
+                                <table class="table table-hover">
+                                    <thead>
+                                        <tr>
+                                            <th>رقم القيد</th>
+                                            <th>التاريخ</th>
+                                            <th>الفاتورة المرجعية</th>
+                                            <th>الحساب المدين</th>
+                                            <th>الحساب الدائن</th>
+                                            <th>المبلغ</th>
+                                            <th>الوصف</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="journalTableBody">
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reports Section -->
+                <div id="reports" class="section">
+                    <h1 class="page-title">التقارير المالية</h1>
+                    
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <label class="form-label">من تاريخ</label>
+                                    <input type="date" class="form-control form-control-sm" id="reportStartDate" onchange="generateReports()">
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">إلى تاريخ</label>
+                                    <input type="date" class="form-control form-control-sm" id="reportEndDate" onchange="generateReports()">
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">&nbsp;</label>
+                                    <button class="btn btn-primary w-100 btn-sm" onclick="generateReports()">
+                                        <i class="fas fa-sync"></i> تحديث
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="card">
+                                <div class="card-header">قائمة الدخل</div>
+                                <div class="card-body">
+                                    <div id="incomeStatement"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card">
+                                <div class="card-header">الميزانية العمومية</div>
+                                <div class="card-body">
+                                    <div id="balanceSheet"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row mt-4">
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-header">
+                                    <button class="btn btn-primary btn-sm" onclick="exportToPDF()">
+                                        <i class="fas fa-file-pdf"></i> تصدير PDF
+                                    </button>
+                                </div>
+                                <div class="card-body">
+                                    <div id="reportContent"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <!-- Invoice Modal -->
+    <div class="modal fade" id="invoiceModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">فاتورة جديدة</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">نوع الفاتورة</label>
+                        <select class="form-select" id="modalInvoiceType">
+                            <option value="sales">مبيعات</option>
+                            <option value="purchase">مشتريات</option>
+                            <option value="sales_return">مرتجع مبيعات</option>
+                            <option value="purchase_return">مرتجع مشتريات</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">العميل/المورد</label>
+                        <select class="form-select" id="modalCustomer"></select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">التاريخ</label>
+                        <input type="date" class="form-control" id="modalInvoiceDate">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
+                    <button type="button" class="btn btn-primary" onclick="saveInvoiceFromModal()">حفظ</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Modal -->
+    <div class="modal fade" id="contactModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">جهة اتصال جديدة</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">الاسم</label>
+                        <input type="text" class="form-control" id="modalContactName">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">النوع</label>
+                        <select class="form-select" id="modalContactType">
+                            <option value="customer">عميل</option>
+                            <option value="supplier">مورد</option>
+                            <option value="both">كلاهما</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">الرقم الضريبي</label>
+                        <input type="text" class="form-control" id="modalTaxNumber" maxlength="15">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">الحد الائتماني</label>
+                        <input type="number" class="form-control" id="modalCreditLimit" value="0">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
+                    <button type="button" class="btn btn-primary" onclick="saveContact()">حفظ</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Modal -->
+    <div class="modal fade" id="productModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">منتج جديد</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">الباركود</label>
+                        <input type="text" class="form-control" id="modalBarcode">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">اسم المنتج</label>
+                        <input type="text" class="form-control" id="modalProductName">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">سعر التكلفة</label>
+                        <input type="number" class="form-control" id="modalCostPrice">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">سعر البيع</label>
+                        <input type="number" class="form-control" id="modalSalePrice">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">المخزون</label>
+                        <input type="number" class="form-control" id="modalStock" value="0">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">حد الأمان</label>
+                        <input type="number" class="form-control" id="modalLowStock" value="10">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">المستودع</label>
+                        <input type="text" class="form-control" id="modalWarehouse" placeholder="مستودع أ">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
+                    <button type="button" class="btn btn-primary" onclick="saveProduct()">حفظ</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Account Modal -->
+    <div class="modal fade" id="accountModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">حساب جديد</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">رمز الحساب</label>
+                        <input type="number" class="form-control" id="modalAccountCode">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">اسم الحساب</label>
+                        <input type="text" class="form-control" id="modalAccountName">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">نوع الحساب</label>
+                        <select class="form-select" id="modalAccountClass">
+                            <option value="assets">أصول</option>
+                            <option value="liabilities">التزامات</option>
+                            <option value="equity">حقوق ملكية</option>
+                            <option value="revenue">إيرادات</option>
+                            <option value="expenses">مصروفات</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
+                    <button type="button" class="btn btn-primary" onclick="saveAccount()">حفظ</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div class="loading" id="loadingSpinner">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" style="position: fixed; top: 20px; right: 20px; z-index: 10000; display: none;">
+        <div class="alert alert-success" id="toastContent"></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // ============ DATA STORAGE ============
+        let appData = {
+            currentUser: null,
+            users: [],
+            invoices: [],
+            contacts: [],
+            products: [],
+            accounts: [],
+            journalEntries: [],
+            currentCart: [],
+            currentInvoiceId: null,
+            charts: {}
+        };
+
+        // Initialize Local Storage
+        function initializeData() {
+            const stored = localStorage.getItem('appData');
+            if (stored) {
+                appData = JSON.parse(stored);
+            } else {
+                // Sample data
+                appData.users = [
+                    { id: 1, email: 'admin@example.com', password: '123456', fullName: 'مدير النظام', role: 'admin', branch: 1 }
+                ];
+
+                appData.accounts = [
+                    { id: 1, code: 1101, name: 'صندوق النقد', class: 'assets', balance: 10000 },
+                    { id: 2, code: 1102, name: 'البنك', class: 'assets', balance: 50000 },
+                    { id: 3, code: 1201, name: 'المخزون', class: 'assets', balance: 0 },
+                    { id: 4, code: 2101, name: 'ذمم الدائنين', class: 'liabilities', balance: 0 },
+                    { id: 5, code: 3101, name: 'رأس المال', class: 'equity', balance: 60000 },
+                    { id: 6, code: 4101, name: 'إيرادات المبيعات', class: 'revenue', balance: 0 },
+                    { id: 7, code: 5101, name: 'تكلفة المبيعات', class: 'expenses', balance: 0 }
+                ];
+
+                appData.contacts = [
+                    { id: 1, name: 'محمد العامر', type: 'customer', taxNumber: '300012345600001', balance: 0, creditLimit: 50000 },
+                    { id: 2, name: 'الشركة العربية للتوزيع', type: 'supplier', taxNumber: '300012345600002', balance: 0, creditLimit: 100000 }
+                ];
+
+                appData.products = [
+                    { id: 1, barcode: '7001001', name: 'ماوس لاسلكي', costPrice: 50, salePrice: 100, stock: 20, lowStock: 5, warehouse: 'مستودع أ' },
+                    { id: 2, barcode: '7001002', name: 'لوحة مفاتيح ميكانيكية', costPrice: 200, salePrice: 450, stock: 10, lowStock: 3, warehouse: 'مستودع أ' },
+                    { id: 3, barcode: '7001003', name: 'شاشة LCD 24 بوصة', costPrice: 800, salePrice: 1500, stock: 5, lowStock: 2, warehouse: 'مستودع ب' }
+                ];
+
+                saveData();
+            }
+        }
+
+        function saveData() {
+            localStorage.setItem('appData', JSON.stringify(appData));
+        }
+
+        // ============ AUTHENTICATION ============
+        function login() {
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+
+            const user = appData.users.find(u => u.email === email && u.password === password);
+            
+            if (user) {
+                appData.currentUser = user;
+                saveData();
+                showSection('dashboard');
+                updateUserInfo();
+                loadDashboardData();
+                showToast('تم تسجيل الدخول بنجاح', 'success');
+            } else {
+                showToast('بريد إلكتروني أو كلمة مرور غير صحيحة', 'danger');
+            }
+        }
+
+        function logout() {
+            appData.currentUser = null;
+            saveData();
+            showSection('loginSection');
+            document.getElementById('loginEmail').value = '';
+            document.getElementById('loginPassword').value = '';
+        }
+
+        function updateUserInfo() {
+            if (appData.currentUser) {
+                document.getElementById('userInfo').textContent = appData.currentUser.fullName;
+            }
+        }
+
+        // ============ NAVIGATION ============
+        function showSection(sectionId) {
+            if (!appData.currentUser && sectionId !== 'loginSection') {
+                showToast('يرجى تسجيل الدخول أولاً', 'danger');
+                return;
+            }
+
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => section.classList.remove('active'));
+            
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Update sidebar active item
+            const sidebarItems = document.querySelectorAll('.sidebar-item');
+            sidebarItems.forEach(item => item.classList.remove('active'));
+            
+            if (sectionId !== 'loginSection') {
+                const activeItem = document.querySelector(`[onclick="showSection('${sectionId}')"]`);
+                if (activeItem) activeItem.classList.add('active');
+            }
+
+            // Load data for specific sections
+            if (sectionId === 'invoices') loadInvoicesTable();
+            if (sectionId === 'contacts') loadContactsTable();
+            if (sectionId === 'products') loadProductsTable();
+            if (sectionId === 'accounts') loadAccountsTable();
+            if (sectionId === 'journal') loadJournalTable();
+            if (sectionId === 'pos') loadPOS();
+            if (sectionId === 'reports') {
+                setDefaultDates();
+                generateReports();
+            }
+        }
+
+        // ============ DASHBOARD ============
+        function loadDashboardData() {
+            updateMetrics();
+            loadRecentInvoices();
+            drawCharts();
+        }
+
+        function updateMetrics() {
+            // Calculate profit
+            const revenue = appData.invoices
+                .filter(inv => (inv.type === 'sales' || inv.type === 'sales_return'))
+                .reduce((sum, inv) => sum + inv.grandTotal, 0);
+            
+            const expenses = appData.invoices
+                .filter(inv => (inv.type === 'purchase' || inv.type === 'purchase_return'))
+                .reduce((sum, inv) => sum + inv.grandTotal, 0);
+            
+            const profit = revenue - expenses;
+            
+            // Calculate inventory value
+            const inventoryValue = appData.products.reduce((sum, p) => sum + (p.stock * p.costPrice), 0);
+
+            document.getElementById('profitValue').textContent = formatCurrency(profit);
+            document.getElementById('revenueValue').textContent = formatCurrency(revenue);
+            document.getElementById('expensesValue').textContent = formatCurrency(expenses);
+            document.getElementById('stockValue').textContent = formatCurrency(inventoryValue);
+        }
+
+        function loadRecentInvoices() {
+            const recent = appData.invoices.slice(-5).reverse();
+            const tbody = document.getElementById('recentInvoicesBody');
+            tbody.innerHTML = '';
+
+            recent.forEach(inv => {
+                const contact = appData.contacts.find(c => c.id === inv.customerId);
+                tbody.innerHTML += `
+                    <tr>
+                        <td>${inv.id}</td>
+                        <td>${inv.date}</td>
+                        <td>${contact ? contact.name : 'غير معروف'}</td>
+                        <td>${getInvoiceTypeLabel(inv.type)}</td>
+                        <td>${formatCurrency(inv.grandTotal)}</td>
+                        <td><span class="badge badge-${inv.status === 'paid' ? 'success' : 'warning'}">${getStatusLabel(inv.status)}</span></td>
+                    </tr>
+                `;
+            });
+        }
+
+        function drawCharts() {
+            // Sales Chart
+            const salesCtx = document.getElementById('salesChart');
+            if (salesCtx && !appData.charts.salesChart) {
+                appData.charts.salesChart = new Chart(salesCtx, {
+                    type: 'line',
+                    data: {
+                        labels: ['اليوم', 'أمس', 'قبل يومين', 'ثلاثة أيام', 'أربعة أيام', 'خمسة أيام', 'ستة أيام'],
+                        datasets: [{
+                            label: 'المبيعات',
+                            data: [1000, 1200, 800, 1500, 900, 1100, 950],
+                            borderColor: '#0D9488',
+                            backgroundColor: 'rgba(13, 148, 136, 0.1)',
+                            tension: 0.4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                display: true,
+                                position: 'top'
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true
+                            }
+                        }
+                    }
+                });
+            }
+
+            // Accounts Chart
+            const accountsCtx = document.getElementById('accountsChart');
+            if (accountsCtx && !appData.charts.accountsChart) {
+                const assetBalance = appData.accounts
+                    .filter(a => a.class === 'assets')
+                    .reduce((sum, a) => sum + a.balance, 0);
+                const liabilityBalance = appData.accounts
+                    .filter(a => a.class === 'liabilities')
+                    .reduce((sum, a) => sum + a.balance, 0);
+                const equityBalance = appData.accounts
+                    .filter(a => a.class === 'equity')
+                    .reduce((sum, a) => sum + a.balance, 0);
+
+                appData.charts.accountsChart = new Chart(accountsCtx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['الأصول', 'الالتزامات', 'حقوق الملكية'],
+                        datasets: [{
+                            data: [assetBalance, liabilityBalance, equityBalance],
+                            backgroundColor: ['#1A2B4C', '#E11D48', '#0D9488']
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                display: true,
+                                position: 'bottom'
+                            }
+                        }
+                    }
+                });
+            }
+        }
+
+        // ============ POS SYSTEM ============
+        function loadPOS() {
+            loadProducts();
+            loadCustomers();
+        }
+
+        function loadProducts() {
+            const grid = document.getElementById('productsGrid');
+            grid.innerHTML = '';
+
+            const searchTerm = document.getElementById('searchProduct').value.toLowerCase();
+            const filtered = appData.products.filter(p => p.name.includes(searchTerm));
+
+            filtered.forEach(product => {
+                grid.innerHTML += `
+                    <div class="product-card" onclick="addToCart(${product.id})">
+                        <div class="product-name">${product.name}</div>
+                        <div class="product-price">${formatCurrency(product.salePrice)}</div>
+                        <small class="text-muted">المخزون: ${product.stock}</small>
+                    </div>
+                `;
+            });
+        }
+
+        function addToCart(productId) {
+            const product = appData.products.find(p => p.id === productId);
+            if (!product || product.stock === 0) {
+                showToast('المنتج غير متوفر', 'danger');
+                return;
+            }
+
+            const cartItem = appData.currentCart.find(item => item.productId === productId);
+            if (cartItem) {
+                if (cartItem.quantity < product.stock) {
+                    cartItem.quantity++;
+                } else {
+                    showToast('الكمية المتاحة غير كافية', 'danger');
+                }
+            } else {
+                appData.currentCart.push({
+                    productId: productId,
+                    product: product,
+                    quantity: 1,
+                    unitPrice: product.salePrice,
+                    costPrice: product.costPrice
+                });
+            }
+
+            updateCart();
+        }
+
+        function updateCart() {
+            const cartDiv = document.getElementById('cartItems');
+            cartDiv.innerHTML = '';
+
+            let subtotal = 0;
+            appData.currentCart.forEach((item, index) => {
+                const lineTotal = item.quantity * item.unitPrice;
+                subtotal += lineTotal;
+                
+                cartDiv.innerHTML += `
+                    <div class="cart-item">
+                        <div class="cart-item-name">${item.product.name}</div>
+                        <div class="cart-item-qty">
+                            <button class="btn btn-sm btn-outline-primary qty-btn" onclick="decrementQty(${index})">−</button>
+                            <span>${item.quantity}</span>
+                            <button class="btn btn-sm btn-outline-primary qty-btn" onclick="incrementQty(${index})">+</button>
+                            <span class="ms-2">${formatCurrency(lineTotal)}</span>
+                        </div>
+                    </div>
+                `;
+            });
+
+            const discount = parseFloat(document.getElementById('discountAmount').value) || 0;
+            const vat = subtotal * 0.15;
+            const total = subtotal + vat - discount;
+
+            document.getElementById('subtotal').textContent = formatCurrency(subtotal);
+            document.getElementById('vatAmount').textContent = formatCurrency(vat);
+            document.getElementById('totalAmount').textContent = formatCurrency(total);
+        }
+
+        function incrementQty(index) {
+            const item = appData.currentCart[index];
+            if (item.quantity < item.product.stock) {
+                item.quantity++;
+                updateCart();
+            }
+        }
+
+        function decrementQty(index) {
+            const item = appData.currentCart[index];
+            if (item.quantity > 1) {
+                item.quantity--;
+            } else {
+                appData.currentCart.splice(index, 1);
+            }
+            updateCart();
+        }
+
+        function clearCart() {
+            appData.currentCart = [];
+            updateCart();
+        }
+
+        function saveInvoice() {
+            if (appData.currentCart.length === 0) {
+                showToast('السلة فارغة', 'danger');
+                return;
+            }
+
+            const customerId = parseInt(document.getElementById('customerSelect').value);
+            if (!customerId) {
+                showToast('اختر عميل', 'danger');
+                return;
+            }
+
+            const paymentMethod = document.getElementById('paymentMethod').value;
+            const discount = parseFloat(document.getElementById('discountAmount').value) || 0;
+            
+            const subtotal = appData.currentCart.reduce((sum, item) => sum + (item.quantity * item.unitPrice), 0);
+            const vat = subtotal * 0.15;
+            const grandTotal = subtotal + vat - discount;
+
+            const invoice = {
+                id: 'INV-' + (appData.invoices.length + 1),
+                date: new Date().toISOString().split('T')[0],
+                type: 'sales',
+                customerId: customerId,
+                items: JSON.parse(JSON.stringify(appData.currentCart)),
+                subTotal: subtotal,
+                vat: vat,
+                discount: discount,
+                grandTotal: grandTotal,
+                paymentMethod: paymentMethod,
+                status: 'posted'
+            };
+
+            // Update inventory
+            appData.currentCart.forEach(item => {
+                const product = appData.products.find(p => p.id === item.productId);
+                if (product) {
+                    product.stock -= item.quantity;
+                }
+            });
+
+            // Create journal entries
+            createJournalEntry(invoice);
+
+            appData.invoices.push(invoice);
+            saveData();
+            clearCart();
+            showToast('تم حفظ الفاتورة بنجاح', 'success');
+        }
+
+        function createJournalEntry(invoice) {
+            const contact = appData.contacts.find(c => c.id === invoice.customerId);
+            let debitAccount, creditAccount;
+
+            if (invoice.paymentMethod === 'cash') {
+                debitAccount = 1; // Cash
+            } else {
+                debitAccount = 4; // Receivables
+                if (contact) contact.balance += invoice.grandTotal;
+            }
+            
+            creditAccount = 6; // Revenue
+
+            const entry = {
+                id: appData.journalEntries.length + 1,
+                date: invoice.date,
+                invoiceRef: invoice.id,
+                debitAccountId: debitAccount,
+                creditAccountId: creditAccount,
+                amount: invoice.grandTotal,
+                description: `إثبات مبيعات فاتورة رقم ${invoice.id}`
+            };
+
+            appData.journalEntries.push(entry);
+
+            // Update account balances
+            const debitAcc = appData.accounts.find(a => a.id === debitAccount);
+            const creditAcc = appData.accounts.find(a => a.id === creditAccount);
+            if (debitAcc) debitAcc.balance += invoice.grandTotal;
+            if (creditAcc) creditAcc.balance += invoice.grandTotal;
+        }
+
+        function loadCustomers() {
+            const select = document.getElementById('customerSelect');
+            const modalSelect = document.getElementById('modalCustomer');
+            select.innerHTML = '<option value="">-- اختر عميل --</option>';
+            modalSelect.innerHTML = '';
+
+            appData.contacts.forEach(contact => {
+                select.innerHTML += `<option value="${contact.id}">${contact.name}</option>`;
+                modalSelect.innerHTML += `<option value="${contact.id}">${contact.name}</option>`;
+            });
+        }
+
+        // ============ INVOICES ============
+        function loadInvoicesTable() {
+            const tbody = document.getElementById('invoicesTableBody');
+            tbody.innerHTML = '';
+
+            appData.invoices.forEach(invoice => {
+                const contact = appData.contacts.find(c => c.id === invoice.customerId);
+                tbody.innerHTML += `
+                    <tr>
+                        <td>${invoice.id}</td>
+                        <td>${invoice.date}</td>
+                        <td>${contact ? contact.name : 'غير معروف'}</td>
+                        <td>${getInvoiceTypeLabel(invoice.type)}</td>
+                        <td>${formatCurrency(invoice.subTotal)}</td>
+                        <td>${formatCurrency(invoice.vat)}</td>
+                        <td>${formatCurrency(invoice.grandTotal)}</td>
+                        <td><span class="badge badge-${invoice.status === 'paid' ? 'success' : 'warning'}">${getStatusLabel(invoice.status)}</span></td>
+                        <td>
+                            <button class="btn btn-sm btn-info" onclick="viewInvoice('${invoice.id}')">عرض</button>
+                            <button class="btn btn-sm btn-danger" onclick="deleteInvoice('${invoice.id}')">حذف</button>
+                        </td>
+                    </tr>
+                `;
+            });
+        }
+
+        function searchInvoices() {
+            const searchTerm = document.getElementById('invoiceSearch').value.toLowerCase();
+            const tbody = document.getElementById('invoicesTableBody');
+            tbody.innerHTML = '';
+
+            appData.invoices
+                .filter(inv => inv.id.includes(searchTerm) || appData.contacts.find(c => c.id === inv.customerId)?.name.includes(searchTerm))
+                .forEach(invoice => {
+                    const contact = appData.contacts.find(c => c.id === invoice.customerId);
+                    tbody.innerHTML += `
+                        <tr>
+                            <td>${invoice.id}</td>
+                            <td>${invoice.date}</td>
+                            <td>${contact ? contact.name : 'غير معروف'}</td>
+                            <td>${getInvoiceTypeLabel(invoice.type)}</td>
+                            <td>${formatCurrency(invoice.subTotal)}</td>
+                            <td>${formatCurrency(invoice.vat)}</td>
+                            <td>${formatCurrency(invoice.grandTotal)}</td>
+                            <td><span class="badge badge-${invoice.status === 'paid' ? 'success' : 'warning'}">${getStatusLabel(invoice.status)}</span></td>
+                            <td>
+                                <button class="btn btn-sm btn-info" onclick="viewInvoice('${invoice.id}')">عرض</button>
+                                <button class="btn btn-sm btn-danger" onclick="deleteInvoice('${invoice.id}')">حذف</button>
+                            </td>
+                        </tr>
+                    `;
+                });
+        }
+
+        function viewInvoice(invoiceId) {
+            const invoice = appData.invoices.find(i => i.id === invoiceId);
+            if (!invoice) return;
+
+            const contact = appData.contacts.find(c => c.id === invoice.customerId);
+            let itemsHtml = '';
+
+            invoice.items.forEach(item => {
+                itemsHtml += `
+                    <tr>
+                        <td>${item.product.name}</td>
+                        <td>${item.quantity}</td>
+                        <td>${formatCurrency(item.unitPrice)}</td>
+                        <td>${formatCurrency(item.quantity * item.unitPrice)}</td>
+                    </tr>
+                `;
+            });
+
+            const preview = `
+                <div class="invoice-preview">
+                    <div class="invoice-header">
+                        <h2>الفاتورة</h2>
+                        <p>رقم الفاتورة: ${invoice.id}</p>
+                        <p>التاريخ: ${invoice.date}</p>
+                    </div>
+                    <div style="margin-bottom: 2rem;">
+                        <h5>البيانات:</h5>
+                        <p>العميل: ${contact ? contact.name : 'غير معروف'}</p>
+                        <p>النوع: ${getInvoiceTypeLabel(invoice.type)}</p>
+                    </div>
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>المنتج</th>
+                                <th>الكمية</th>
+                                <th>السعر</th>
+                                <th>الإجمالي</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${itemsHtml}
+                        </tbody>
+                    </table>
+                    <div style="text-align: left;">
+                        <p>المجموع: ${formatCurrency(invoice.subTotal)}</p>
+                        <p>الضريبة (15%): ${formatCurrency(invoice.vat)}</p>
+                        <p>الخصم: ${formatCurrency(invoice.discount)}</p>
+                        <h4 style="color: var(--primary-blue);">الإجمالي: ${formatCurrency(invoice.grandTotal)}</h4>
+                    </div>
+                    <button class="btn btn-primary mt-3" onclick="printInvoice('${invoice.id}')">طباعة</button>
+                </div>
+            `;
+
+            alert(preview);
+        }
+
+        function deleteInvoice(invoiceId) {
+            if (confirm('هل تريد حذف هذه الفاتورة؟')) {
+                appData.invoices = appData.invoices.filter(i => i.id !== invoiceId);
+                saveData();
+                loadInvoicesTable();
+                showToast('تم حذف الفاتورة', 'success');
+            }
+        }
+
+        function printInvoice(invoiceId) {
+            const invoice = appData.invoices.find(i => i.id === invoiceId);
+            const printWindow = window.open('', '', 'height=600,width=800');
+            printWindow.document.write('<pre>' + JSON.stringify(invoice, null, 2) + '</pre>');
+            printWindow.document.close();
+            printWindow.print();
+        }
+
+        // ============ CONTACTS ============
+        function loadContactsTable() {
+            const tbody = document.getElementById('contactsTableBody');
+            tbody.innerHTML = '';
+
+            appData.contacts.forEach(contact => {
+                tbody.innerHTML += `
+                    <tr>
+                        <td>${contact.name}</td>
+                        <td>${getContactTypeLabel(contact.type)}</td>
+                        <td>${contact.taxNumber}</td>
+                        <td>${formatCurrency(contact.balance)}</td>
+                        <td>${formatCurrency(contact.creditLimit)}</td>
+                        <td>
+                            <button class="btn btn-sm btn-info" onclick="editContact(${contact.id})">تعديل</button>
+                            <button class="btn btn-sm btn-danger" onclick="deleteContact(${contact.id})">حذف</button>
+                        </td>
+                    </tr>
+                `;
+            });
+        }
+
+        function saveContact() {
+            const name = document.getElementById('modalContactName').value;
+            const type = document.getElementById('modalContactType').value;
+            const taxNumber = document.getElementById('modalTaxNumber').value;
+            const creditLimit = parseFloat(document.getElementById('modalCreditLimit').value) || 0;
+
+            if (!name || !taxNumber) {
+                showToast('املأ جميع الحقول المطلوبة', 'danger');
+                return;
+            }
+
+            const contact = {
+                id: appData.contacts.length + 1,
+                name: name,
+                type: type,
+                taxNumber: taxNumber,
+                balance: 0,
+                creditLimit: creditLimit
+            };
+
+            appData.contacts.push(contact);
+            saveData();
+            loadContactsTable();
+            loadCustomers();
+            closeModal('contactModal');
+            showToast('تم حفظ جهة الاتصال', 'success');
+        }
+
+        function editContact(contactId) {
+            const contact = appData.contacts.find(c => c.id === contactId);
+            if (contact) {
+                document.getElementById('modalContactName').value = contact.name;
+                document.getElementById('modalContactType').value = contact.type;
+                document.getElementById('modalTaxNumber').value = contact.taxNumber;
+                document.getElementById('modalCreditLimit').value = contact.creditLimit;
+                showModal('contactModal');
+            }
+        }
+
+        function deleteContact(contactId) {
+            if (confirm('هل تريد حذف هذه الجهة؟')) {
+                appData.contacts = appData.contacts.filter(c => c.id !== contactId);
+                saveData();
+                loadContactsTable();
+                loadCustomers();
+                showToast('تم حذف جهة الاتصال', 'success');
+            }
+        }
+
+        // ============ PRODUCTS ============
+        function loadProductsTable() {
+            const tbody = document.getElementById('productsTableBody');
+            tbody.innerHTML = '';
+
+            appData.products.forEach(product => {
+                const status = product.stock <= product.lowStock ? 'danger' : 'success';
+                tbody.innerHTML += `
+                    <tr>
+                        <td>${product.barcode}</td>
+                        <td>${product.name}</td>
+                        <td>${formatCurrency(product.costPrice)}</td>
+                        <td>${formatCurrency(product.salePrice)}</td>
+                        <td>${product.stock}</td>
+                        <td>${product.warehouse}</td>
+                        <td><span class="badge badge-${status}">${product.stock <= product.lowStock ? 'منخفض' : 'متوفر'}</span></td>
+                        <td>
+                            <button class="btn btn-sm btn-info" onclick="editProduct(${product.id})">تعديل</button>
+                            <button class="btn btn-sm btn-danger" onclick="deleteProduct(${product.id})">حذف</button>
+                        </td>
+                    </tr>
+                `;
+            });
+        }
+
+        function saveProduct() {
+            const barcode = document.getElementById('modalBarcode').value;
+            const name = document.getElementById('modalProductName').value;
+            const costPrice = parseFloat(document.getElementById('modalCostPrice').value);
+            const salePrice = parseFloat(document.getElementById('modalSalePrice').value);
+            const stock = parseInt(document.getElementById('modalStock').value);
+            const lowStock = parseInt(document.getElementById('modalLowStock').value);
+            const warehouse = document.getElementById('modalWarehouse').value;
+
+            if (!barcode || !name || !costPrice || !salePrice) {
+                showToast('املأ جميع الحقول المطلوبة', 'danger');
+                return;
+            }
+
+            const product = {
+                id: appData.products.length + 1,
+                barcode: barcode,
+                name: name,
+                costPrice: costPrice,
+                salePrice: salePrice,
+                stock: stock,
+                lowStock: lowStock,
+                warehouse: warehouse
+            };
+
+            appData.products.push(product);
+            saveData();
+            loadProductsTable();
+            closeModal('productModal');
+            showToast('تم حفظ المنتج', 'success');
+        }
+
+        function editProduct(productId) {
+            const product = appData.products.find(p => p.id === productId);
+            if (product) {
+                document.getElementById('modalBarcode').value = product.barcode;
+                document.getElementById('modalProductName').value = product.name;
+                document.getElementById('modalCostPrice').value = product.costPrice;
+                document.getElementById('modalSalePrice').value = product.salePrice;
+                document.getElementById('modalStock').value = product.stock;
+                document.getElementById('modalLowStock').value = product.lowStock;
+                document.getElementById('modalWarehouse').value = product.warehouse;
+                showModal('productModal');
+            }
+        }
+
+        function deleteProduct(productId) {
+            if (confirm('هل تريد حذف هذا المنتج؟')) {
+                appData.products = appData.products.filter(p => p.id !== productId);
+                saveData();
+                loadProductsTable();
+                showToast('تم حذف المنتج', 'success');
+            }
+        }
+
+        // ============ CHART OF ACCOUNTS ============
+        function loadAccountsTable() {
+            const tbody = document.getElementById('accountsTableBody');
+            tbody.innerHTML = '';
+
+            appData.accounts.forEach(account => {
+                tbody.innerHTML += `
+                    <tr>
+                        <td>${account.code}</td>
+                        <td>${account.name}</td>
+                        <td>${getAccountClassLabel(account.class)}</td>
+                        <td>${formatCurrency(account.balance)}</td>
+                    </tr>
+                `;
+            });
+        }
+
+        function saveAccount() {
+            const code = parseInt(document.getElementById('modalAccountCode').value);
+            const name = document.getElementById('modalAccountName').value;
+            const accountClass = document.getElementById('modalAccountClass').value;
+
+            if (!code || !name) {
+                showToast('املأ جميع الحقول المطلوبة', 'danger');
+                return;
+            }
+
+            const account = {
+                id: appData.accounts.length + 1,
+                code: code,
+                name: name,
+                class: accountClass,
+                balance: 0
+            };
+
+            appData.accounts.push(account);
+            saveData();
+            loadAccountsTable();
+            closeModal('accountModal');
+            showToast('تم حفظ الحساب', 'success');
+        }
+
+        // ============ JOURNAL ENTRIES ============
+        function loadJournalTable() {
+            const tbody = document.getElementById('journalTableBody');
+            tbody.innerHTML = '';
+
+            appData.journalEntries.forEach(entry => {
+                const debitAcc = appData.accounts.find(a => a.id === entry.debitAccountId);
+                const creditAcc = appData.accounts.find(a => a.id === entry.creditAccountId);
+                
+                tbody.innerHTML += `
+                    <tr>
+                        <td>${entry.id}</td>
+                        <td>${entry.date}</td>
+                        <td>${entry.invoiceRef || '-'}</td>
+                        <td>${debitAcc ? debitAcc.name : 'غير معروف'}</td>
+                        <td>${creditAcc ? creditAcc.name : 'غير معروف'}</td>
+                        <td>${formatCurrency(entry.amount)}</td>
+                        <td>${entry.description}</td>
+                    </tr>
+                `;
+            });
+        }
+
+        // ============ REPORTS ============
+        function setDefaultDates() {
+            const today = new Date();
+            const startOfMonth = new Date(today.getFullYear(), today.getMonth(), 1);
+            
+            document.getElementById('reportStartDate').valueAsDate = startOfMonth;
+            document.getElementById('reportEndDate').valueAsDate = today;
+        }
+
+        function generateReports() {
+            const startDate = document.getElementById('reportStartDate').value;
+            const endDate = document.getElementById('reportEndDate').value;
+
+            if (!startDate || !endDate) {
+                showToast('حدد النطاق الزمني', 'danger');
+                return;
+            }
+
+            const filteredInvoices = appData.invoices.filter(inv => 
+                inv.date >= startDate && inv.date <= endDate
+            );
+
+            const revenue = filteredInvoices
+                .filter(inv => inv.type === 'sales')
+                .reduce((sum, inv) => sum + inv.grandTotal, 0);
+            
+            const purchases = filteredInvoices
+                .filter(inv => inv.type === 'purchase')
+                .reduce((sum, inv) => sum + inv.grandTotal, 0);
+
+            const costOfSales = filteredInvoices
+                .filter(inv => inv.type === 'sales')
+                .reduce((sum, inv) => {
+                    return sum + inv.items.reduce((itemSum, item) => itemSum + (item.quantity * item.costPrice), 0);
+                }, 0);
+
+            const profit = revenue - costOfSales;
+
+            // Income Statement
+            document.getElementById('incomeStatement').innerHTML = `
+                <div style="padding: 1rem;">
+                    <table class="table">
+                        <tr>
+                            <td>الإيرادات</td>
+                            <td class="text-end">${formatCurrency(revenue)}</td>
+                        </tr>
+                        <tr>
+                            <td>تكلفة المبيعات</td>
+                            <td class="text-end">${formatCurrency(costOfSales)}</td>
+                        </tr>
+                        <tr style="border-top: 2px solid #000;">
+                            <td><strong>صافي الربح</strong></td>
+                            <td class="text-end" style="color: var(--emerald-green); font-weight: bold;">${formatCurrency(profit)}</td>
+                        </tr>
+                    </table>
+                </div>
+            `;
+
+            // Balance Sheet
+            const assets = appData.accounts
+                .filter(a => a.class === 'assets')
+                .reduce((sum, a) => sum + a.balance, 0);
+            const liabilities = appData.accounts
+                .filter(a => a.class === 'liabilities')
+                .reduce((sum, a) => sum + a.balance, 0);
+            const equity = appData.accounts
+                .filter(a => a.class === 'equity')
+                .reduce((sum, a) => sum + a.balance, 0);
+
+            document.getElementById('balanceSheet').innerHTML = `
+                <div style="padding: 1rem;">
+                    <h6>الأصول</h6>
+                    <p>${formatCurrency(assets)}</p>
+                    <h6>الالتزامات</h6>
+                    <p>${formatCurrency(liabilities)}</p>
+                    <h6>حقوق الملكية</h6>
+                    <p>${formatCurrency(equity)}</p>
+                    <hr>
+                    <p><strong>المجموع: </strong>${formatCurrency(assets)}</p>
+                </div>
+            `;
+
+            document.getElementById('reportContent').innerHTML = `
+                <div class="row">
+                    <div class="col-md-6">
+                        <h5>ملخص التقرير المالي</h5>
+                        <p>من تاريخ: ${startDate}</p>
+                        <p>إلى تاريخ: ${endDate}</p>
+                        <hr>
+                        <p>إجمالي الإيرادات: <strong>${formatCurrency(revenue)}</strong></p>
+                        <p>إجمالي المشتريات: <strong>${formatCurrency(purchases)}</strong></p>
+                        <p>صافي الربح: <strong style="color: var(--emerald-green);">${formatCurrency(profit)}</strong></p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function exportToPDF() {
+            const element = document.getElementById('reportContent');
+            const opt = {
+                margin: 10,
+                filename: 'financial-report.pdf',
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2 },
+                jsPDF: { orientation: 'portrait', unit: 'mm', format: 'a4' }
+            };
+            html2pdf().set(opt).from(element).save();
+        }
+
+        // ============ UTILITY FUNCTIONS ============
+        function showModal(modalId) {
+            const modal = new bootstrap.Modal(document.getElementById(modalId));
+            modal.show();
+        }
+
+        function closeModal(modalId) {
+            const modal = bootstrap.Modal.getInstance(document.getElementById(modalId));
+            if (modal) modal.hide();
+        }
+
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const toastContent = document.getElementById('toastContent');
+            toastContent.textContent = message;
+            toastContent.className = `alert alert-${type}`;
+            toast.style.display = 'block';
+            setTimeout(() => {
+                toast.style.display = 'none';
+            }, 3000);
+        }
+
+        function formatCurrency(value) {
+            return new Intl.NumberFormat('ar-SA', {
+                style: 'currency',
+                currency: 'SAR'
+            }).format(value);
+        }
+
+        function getInvoiceTypeLabel(type) {
+            const labels = {
+                sales: 'مبيعات',
+                purchase: 'مشتريات',
+                sales_return: 'مرتجع مبيعات',
+                purchase_return: 'مرتجع مشتريات'
+            };
+            return labels[type] || type;
+        }
+
+        function getContactTypeLabel(type) {
+            const labels = {
+                customer: 'عميل',
+                supplier: 'مورد',
+                both: 'كلاهما'
+            };
+            return labels[type] || type;
+        }
+
+        function getStatusLabel(status) {
+            const labels = {
+                draft: 'مسودة',
+                posted: 'مرحلة',
+                unpaid: 'غير مدفوعة',
+                paid: 'مدفوعة'
+            };
+            return labels[status] || status;
+        }
+
+        function getAccountClassLabel(accountClass) {
+            const labels = {
+                assets: 'أصول',
+                liabilities: 'التزامات',
+                equity: 'حقوق ملكية',
+                revenue: 'إيرادات',
+                expenses: 'مصروفات'
+            };
+            return labels[accountClass] || accountClass;
+        }
+
+        function saveInvoiceFromModal() {
+            // Handle invoice modal save
+        }
+
+        // ============ INITIALIZATION ============
+        window.addEventListener('DOMContentLoaded', function() {
+            initializeData();
+            updateUserInfo();
+            
+            // Set modal default values
+            document.getElementById('modalInvoiceDate').valueAsDate = new Date();
+        });
+
+        // Search functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const searchInput = document.getElementById('searchProduct');
+            if (searchInput) {
+                searchInput.addEventListener('keyup', loadProducts);
+            }
+        });
+    </script>
+</body>
+</html>
